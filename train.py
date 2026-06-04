@@ -1,5 +1,6 @@
 import csv
 import numpy as np
+import matplotlib.pyplot as plt
 
 
 def main():
@@ -54,6 +55,17 @@ def main():
         f.write(f"{theta0_real},{theta1_real}\n")
     print()
     print(f"theta0 = {theta0_real}, theta1 = {theta1_real}")
+
+    # Bonus: plot the data and the regression line
+    plt.scatter(mileages, prices, color="blue", label="real data")
+    x_line = np.array([km_min, km_max])
+    y_line = theta0_real + theta1_real * x_line
+    plt.plot(x_line, y_line, color="red", label="regression line")
+    plt.xlabel("mileage (km)")
+    plt.ylabel("price")
+    plt.title("Car price vs mileage")
+    plt.legend()
+    plt.savefig("Graph.png")
 
 
 if __name__ == "__main__":
